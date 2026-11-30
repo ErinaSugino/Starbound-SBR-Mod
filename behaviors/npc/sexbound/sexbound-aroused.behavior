@@ -22,7 +22,9 @@
         "type": "action",
         "name": "stat",
         "parameters": {
-          "statName": { "value": "arousalThreshold" }
+          "statName": {
+            "value": "arousalThreshold"
+          }
         },
         "output": {
           "value": "threshold"
@@ -33,160 +35,212 @@
         "type": "action",
         "name": "safeResourcePercentage",
         "parameters": {
-          "percentage": { "key": "threshold" },
-          "resource": { "value": "arousal" }
+          "percentage": {
+            "key": "threshold"
+          },
+          "resource": {
+            "value": "arousal"
+          }
         }
       },
-	  {
-		"title": "Fetch excluded nodes",
-		"type": "action",
-		"name": "getNodeRestrictions",
-		"parameters": {},
-		"output": {
-			"banned": "banned"
-		}
-	  },
+      {
+        "title": "Fetch excluded nodes",
+        "type": "action",
+        "name": "getNodeRestrictions",
+        "parameters": {},
+        "output": {
+          "banned": "banned"
+        }
+      },
       {
         "title": "Find all valid sexnodes",
         "type": "action",
         "name": "findSexnodes",
         "parameters": {
-          "orderBy": { "value": "nearest" },
-          "orientation": { "value": "lay" },
-          "position": { "key": "self" },
-          "range": { "value": 25 },
-          "exclude": { "key": "banned" }
+          "orderBy": {
+            "value": "nearest"
+          },
+          "orientation": {
+            "value": "lay"
+          },
+          "position": {
+            "key": "self"
+          },
+          "range": {
+            "value": 25
+          },
+          "exclude": {
+            "key": "banned"
+          }
         },
         "output": {
           "list": "loungables"
         }
       },
-	  {
+      {
         "title": "Ensure only sexnodes",
         "type": "decorator",
         "name": "filter",
         "parameters": {
-          "list": { "key": "loungables" },
-          "type": { "value": "entity" }
+          "list": {
+            "key": "loungables"
+          },
+          "type": {
+            "value": "entity"
+          }
         },
         "child": {
           "title": "Has loungable the sex tag?",
           "type": "action",
           "name": "hasItemTag",
           "parameters": {
-            "objectEntity": { "key": "filterItem" },
-            "tag": { "value": "sex" }
+            "objectEntity": {
+              "key": "filterItem"
+            },
+            "tag": {
+              "value": "sex"
+            }
           }
         }
       },
-	  {
-		"title": "Sort via preference async",
-		"type": "composite",
-		"name": "selector",
-		"children": [
-		  {
-			"title": "Advanced sorting based on NPC preference",
-			"type": "action",
-			"name": "sortSexnodes",
-			"parameters": {
-				"list": {"key": "loungables"},
-				"timeout": {"value": 1}
-			},
-			"output": {
-				"list": "loungables",
-				"data": "loungableData",
-				"entity": "chair"
-			}
-		  }
-		]
-	  },
-	  {
-		"title": "Logging",
-		"type": "action",
-		"name": "debugBehaviour",
-		"parameters": {
-			"list": {"key": "loungables"}
-		}
-	  },
+      {
+        "title": "Sort via preference async",
+        "type": "composite",
+        "name": "selector",
+        "children": [
+          {
+            "title": "Advanced sorting based on NPC preference",
+            "type": "action",
+            "name": "sortSexnodes",
+            "parameters": {
+              "list": {
+                "key": "loungables"
+              },
+              "timeout": {
+                "value": 1
+              }
+            },
+            "output": {
+              "list": "loungables",
+              "data": "loungableData",
+              "entity": "chair"
+            }
+          }
+        ]
+      },
+      {
+        "title": "Logging",
+        "type": "action",
+        "name": "debugBehaviour",
+        "parameters": {
+          "list": {
+            "key": "loungables"
+          }
+        }
+      },
       {
         "title": "Get sexnode position",
         "type": "action",
         "name": "entityPosition",
         "parameters": {
-          "entity": { "key": "chair" }
+          "entity": {
+            "key": "chair"
+          }
         },
         "output": {
           "position": "chair"
         }
       },
-	  {
-		"title": "Try to move while exists and free else exclude",
-		"type": "composite",
-		"name": "selector",
-		"parameters": {},
-		"children": [
-		  {
-			"title": "Try to move while exists and free loop",
-			"type": "composite",
-			"name": "parallel",
-			"parameters": {
-			  "fail": { "value": 1 },
-			  "success": { "value": 2 }
-			},
-			"children": [
-			  {
-				"title": "Sexnode still exists?",
-				"type": "action",
-				"name": "entityExists",
-				"parameters": {
-				  "entity": { "key": "chair" }
-				}
-			  },
-			  {
-				"title": "Verify sexnode still free async",
-				"type": "composite",
-				"name": "selector",
-				"children": [
-				  {
-					"title": "Continuous async verification",
-					"type": "action",
-					"name": "asyncIsNotFull",
-					"parameters": {
-						"entity": {"key": "chair"}
-					}
-				  }
-				]
-			  },
-			  {
-				"title": "Smartly move to sexnode with failsave timeout",
-				"type": "action",
-				"name": "abortingMoveToPosition",
-				"parameters": {
-				  "groundPosition": { "value": true },
-				  "position": { "key": "chair" },
-				  "timeout": { "value": 30 }
-				}
-			  }
-			]
-		  },
-		  {
-			"title": "Store new broken node on failure",
-			"type": "action",
-			"name": "setNodeRestrictions",
-			"parameters": {
-				"data": {"key": "loungableData"},
-				"entity": {"key": "chair"}
-			}
-		  }
-		]
-	  },
+      {
+        "title": "Try to move while exists and free else exclude",
+        "type": "composite",
+        "name": "selector",
+        "parameters": {},
+        "children": [
+          {
+            "title": "Try to move while exists and free loop",
+            "type": "composite",
+            "name": "parallel",
+            "parameters": {
+              "fail": {
+                "value": 1
+              },
+              "success": {
+                "value": 2
+              }
+            },
+            "children": [
+              {
+                "title": "Sexnode still exists?",
+                "type": "action",
+                "name": "entityExists",
+                "parameters": {
+                  "entity": {
+                    "key": "chair"
+                  }
+                }
+              },
+              {
+                "title": "Verify sexnode still free async",
+                "type": "composite",
+                "name": "selector",
+                "children": [
+                  {
+                    "title": "Continuous async verification",
+                    "type": "action",
+                    "name": "asyncIsNotFull",
+                    "parameters": {
+                      "entity": {
+                        "key": "chair"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "title": "Smartly move to sexnode with failsave timeout",
+                "type": "action",
+                "name": "abortingMoveToPosition",
+                "parameters": {
+                  "groundPosition": {
+                    "value": true
+                  },
+                  "position": {
+                    "key": "chair"
+                  },
+                  "timeout": {
+                    "value": 30
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "title": "Store new broken node on failure",
+            "type": "action",
+            "name": "setNodeRestrictions",
+            "parameters": {
+              "data": {
+                "key": "loungableData"
+              },
+              "entity": {
+                "key": "chair"
+              }
+            }
+          }
+        ]
+      },
       {
         "title": "Try to lounge while exists and horny",
         "type": "composite",
         "name": "parallel",
         "parameters": {
-          "fail": { "value": 1 },
-          "success": { "value": -1 }
+          "fail": {
+            "value": 1
+          },
+          "success": {
+            "value": -1
+          }
         },
         "children": [
           {
@@ -194,8 +248,12 @@
             "type": "action",
             "name": "safeResourcePercentage",
             "parameters": {
-              "percentage": { "key": "threshold" },
-              "resource": { "value": "arousal" }
+              "percentage": {
+                "key": "threshold"
+              },
+              "resource": {
+                "value": "arousal"
+              }
             }
           },
           {
@@ -203,7 +261,9 @@
             "type": "action",
             "name": "entityExists",
             "parameters": {
-              "entity": { "key": "chair" }
+              "entity": {
+                "key": "chair"
+              }
             }
           },
           {
@@ -211,7 +271,9 @@
             "type": "action",
             "name": "loungeMultiSeat",
             "parameters": {
-              "entity": { "key": "chair" }
+              "entity": {
+                "key": "chair"
+              }
             }
           },
           {

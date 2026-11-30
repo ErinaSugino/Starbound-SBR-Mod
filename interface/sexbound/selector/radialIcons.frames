@@ -1,0 +1,17 @@
+{
+  "frameGrid": {
+    "size": [16, 16],
+    "dimensions": [2, 2],
+    "names": [
+        ["sexnode", "loungeable"],
+        ["container", "other"]
+    ],
+    "aliases": {
+        "object": "other",
+        "farmable": "other",
+        "teleporter": "other",
+        "physics": "other",
+        "entity": "other"
+    }
+  }
+}

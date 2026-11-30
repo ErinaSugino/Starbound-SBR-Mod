@@ -52,7 +52,7 @@ end
 --- Initialize this instance
 function RadialButton:init()
     self._isEnabled = not not self._config.enabled
-    
+
     if self._config.image then
         self._config.imageOffset = self._config.imageOffset or {0, 0}
 
@@ -62,8 +62,8 @@ function RadialButton:init()
         local midDeg = (minDeg + maxDeg) / 2
         local midRad = math.rad(midDeg)
 
-        local ox = math.cos(midRad) * midR
-        local oy = math.sin(midRad) * midR
+        local ox = math.sin(midRad) * midR
+        local oy = math.cos(midRad) * midR
 
         local cx = math.floor(self._config.center[1] + ox + 0.5)
         local cy = math.floor(self._config.center[2] + oy + 0.5)

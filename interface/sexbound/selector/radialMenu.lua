@@ -49,11 +49,13 @@ function RadialMenu:init()
     local steps = 360 / butCount
     for i=1,butCount do
         local minR, maxR = steps*(i-1), steps*i
+        local oType = self._config.options[i].type or "other"
         local butConf = {
             center = self._center,
             range = self._range,
             radius = {minR, maxR},
-            background = "/interface/sexbound/selector/radial.png:"..butCount.."."..i
+            background = "/interface/sexbound/selector/radial.png:"..butCount.."."..i,
+            image = "/interface/sexbound/selector/radialIcons.png:"..oType
         }
         table.insert(self._buttons, RadialButton.new(self, butConf))
     end
